@@ -1,0 +1,105 @@
+/* Daric app pages (/daric/): overview, privacy, terms, support, account deletion.
+   Builds on site.css; uses only its tokens so the pages match the rest of parseus.ai. */
+
+/* Hero: product eyebrow links back to the Daric overview */
+.daric-hero{padding-bottom:2rem;}
+a.eyebrow:hover{text-decoration:underline;text-underline-offset:3px;}
+.daric-meta{margin-top:0.9rem;font-size:0.95rem;font-weight:600;color:var(--slate);}
+.daric-hero .lede{margin-top:1rem;}
+.daric-status{margin-top:1.1rem;}
+
+/* Sub-navigation between the Daric pages, at the end of each page */
+.daric-end{padding:1.4rem 0 0;}
+.daric-end .eyebrow{display:block;margin-bottom:0.9rem;}
+.daric-nav ul{display:flex;flex-wrap:wrap;gap:0.5rem;list-style:none;}
+.daric-nav a{display:inline-flex;align-items:center;min-height:42px;padding:0.45rem 1.05rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:0.92rem;font-weight:600;color:var(--body);text-decoration:none;transition:border-color 0.2s,color 0.2s,background 0.2s;}
+.daric-nav a:hover{border-color:var(--persian);color:var(--persian);}
+.daric-nav a[aria-current="page"]{background:var(--persian);border-color:var(--persian);color:#fff;}
+.daric-nav a:focus-visible{outline:3px solid var(--persian);outline-offset:2px;}
+
+/* Policy text */
+.daric-body{padding-top:0.6rem;}
+.policy h2{font-size:1.35rem;margin:2.2rem 0 0.8rem;}
+.policy h2:first-child{margin-top:0;}
+.policy ul,.policy ol{margin:0 0 1.25rem 1.3rem;color:var(--body);}
+.policy li{margin-bottom:0.45rem;line-height:1.7;}
+.policy li strong{color:var(--ink);font-weight:600;}
+.policy .notice{margin:0 0 1.6rem;line-height:1.7;}
+.policy .notice a{color:var(--persian);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.policy .notice a:hover{color:var(--lapis);}
+.daric-made{margin-top:2.6rem!important;padding-top:1.2rem;border-top:1px solid var(--line);}
+
+/* Data tables */
+.tablewrap{overflow-x:auto;margin:0.9rem 0 1.4rem;background:#fff;border:1px solid var(--line);border-radius:12px;}
+.policy table{width:100%;border-collapse:collapse;font-size:0.93rem;line-height:1.6;color:var(--body);}
+.policy th,.policy td{text-align:left;vertical-align:top;padding:0.8rem 1rem;border-bottom:1px solid var(--line);}
+.policy tbody tr:last-child td{border-bottom:0;}
+.policy th{font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-text);background:var(--ivory-warm);}
+.policy td strong{color:var(--ink);font-weight:600;}
+@media (max-width:640px){
+  .tablewrap{background:transparent;border:0;border-radius:0;overflow:visible;}
+  .policy thead{display:none;}
+  .policy table,.policy tbody,.policy tr,.policy td{display:block;width:100%;}
+  .policy tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 0.8rem;padding:0.5rem 0;}
+  .policy td,.policy tbody tr:last-child td{border:0;padding:0.35rem 1rem;}
+  .policy td::before{content:attr(data-label);display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-text);}
+}
+
+/* Inline links in hero lines and cards (site.css only styles links inside p and li) */
+.daric-status{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 1rem;}
+.daric-status a,.card .inline-links a{color:var(--persian);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.daric-status a:hover,.card .inline-links a:hover{color:var(--lapis);}
+
+/* "Coming soon" marker used inside cards and tables */
+.soon{display:inline-block;vertical-align:0.1em;margin-left:0.35rem;padding:0.08rem 0.5rem;border-radius:999px;background:#F6EEDF;color:#6E4F22;font-size:0.68rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;}
+
+/* Overview: product pillars */
+.pillar .pillar-label{display:block;font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:0.7rem;}
+.pillar .inline-links{margin-top:0.9rem;font-size:0.93rem;}
+
+/* Comparison tables (overview vs. other tools; plan comparison on billing) */
+.compare-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);}
+.daric-compare{width:100%;border-collapse:collapse;text-align:left;font-size:0.94rem;line-height:1.55;color:var(--body);}
+.daric-compare th,.daric-compare td{padding:1rem 1.15rem;border-bottom:1px solid var(--line);vertical-align:top;}
+.daric-compare thead th{font-family:var(--serif);font-weight:600;font-size:1.04rem;color:var(--ink);background:var(--ivory-warm);}
+.daric-compare tbody th{font-weight:600;color:var(--ink);width:24%;}
+.daric-compare tbody tr:last-child th,.daric-compare tbody tr:last-child td{border-bottom:0;}
+.daric-compare td strong{color:var(--ink);font-weight:600;}
+.daric-compare .col-daric{background:rgba(176,132,74,0.07);}
+.daric-compare thead .col-daric{background:rgba(176,132,74,0.18);color:var(--navy);}
+.daric-compare ul{list-style:none;}
+.daric-compare li{margin-bottom:0.35rem;}
+.daric-compare li:last-child{margin-bottom:0;}
+@media (max-width:760px){
+  .compare-wrap{background:transparent;border:0;border-radius:0;overflow:visible;}
+  .daric-compare thead{display:none;}
+  .daric-compare,.daric-compare tbody,.daric-compare tr,.daric-compare th,.daric-compare td{display:block;width:100%;}
+  .daric-compare tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 0.9rem;overflow:hidden;}
+  .daric-compare tbody th{width:100%;font-family:var(--serif);font-size:1.08rem;background:var(--ivory-warm);border-bottom:1px solid var(--line);padding:0.8rem 1rem;}
+  .daric-compare td,.daric-compare tbody tr:last-child td{border:0;padding:0.55rem 1rem;}
+  .daric-compare td::before{content:attr(data-label);display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:0.15rem;}
+  .daric-compare td.col-daric{background:rgba(176,132,74,0.07);}
+}
+
+/* Billing: plan cards */
+.plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;}
+@media (max-width:1080px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:600px){.plan-grid{grid-template-columns:1fr;}}
+.plan{padding:1.6rem 1.4rem;}
+.plan .plan-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;}
+.plan .plan-top h3{margin:0;}
+.plan .plan-for{font-size:0.9rem;color:var(--slate);min-height:2.9em;}
+.plan .price{margin-top:1.1rem;font-family:var(--serif);font-weight:600;font-size:2.3rem;line-height:1;color:var(--ink);letter-spacing:-0.02em;}
+.plan .price .per{font-family:var(--sans);font-size:0.9rem;font-weight:500;color:var(--slate);letter-spacing:0;margin-left:0.2rem;}
+.plan .annual{margin-top:0.5rem;font-size:0.88rem;color:var(--body);min-height:2.9em;}
+.plan .annual strong{color:var(--ok);font-weight:600;}
+.plan ul{list-style:none;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line);}
+.plan li{position:relative;padding-left:1.3rem;margin-bottom:0.55rem;font-size:0.92rem;line-height:1.5;color:var(--body);}
+.plan li::before{content:"";position:absolute;left:0.1rem;top:0.5em;width:0.45rem;height:0.45rem;border-radius:2px;background:var(--gold);transform:rotate(45deg);}
+.plan li strong{color:var(--ink);font-weight:600;}
+
+/* Billing: how it works list */
+.billing-facts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;}
+@media (max-width:760px){.billing-facts{grid-template-columns:1fr;}}
+.billing-facts li{padding-left:1rem;border-left:3px solid var(--gold);color:var(--body);line-height:1.65;}
+.billing-facts li strong{display:block;color:var(--ink);font-weight:600;margin-bottom:0.15rem;}
