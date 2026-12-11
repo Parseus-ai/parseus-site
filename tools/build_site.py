@@ -74,35 +74,57 @@ REDIRECTS = {
     "beyond-ai-headlines/roundtables/index.html": "/conversations/roundtables/",
 }
 
-# Header identity: optimized crop of the approved two-pillar artwork (see assets/brand/README.md)
-IDENTITY = ('<img class="brand-mark" src="/assets/brand/parseus-header-identity-84.webp" '
-            'srcset="/assets/brand/parseus-header-identity-84.webp 1x, /assets/brand/parseus-header-identity-168.webp 2x" '
-            'width="225" height="84" alt="" />')
+# Header identity: monogram plus name and motto (see assets/brand/README.md)
+WORDMARK = ('<img class="brand-icon" src="/assets/brand/monogram/parseus-monogram-144.webp" '
+            'srcset="/assets/brand/monogram/parseus-monogram-144.webp 1x, /assets/brand/monogram/parseus-monogram-288.webp 2x" '
+            'width="68" height="68" alt="" />'
+            '<span class="brand-text"><span class="brand-name">Parseus <span>AI</span></span>'
+            '<span class="brand-motto"><span class="motto-line">The courage of Perseus</span>'
+            '<span class="motto-divider" aria-hidden="true"> | </span>'
+            '<span class="motto-line">The craft of Persia</span></span></span>')
+
+# Footer identity: the complete approved signature image with its slogan
+SIG_LABEL = "Parseus AI: the courage of Perseus, the craft of Persia. Home"
+SIGNATURE = ('<img class="sig-full" src="/assets/brand/signature/parseus-signature-640.webp" '
+             'srcset="/assets/brand/signature/parseus-signature-640.webp 640w, /assets/brand/signature/parseus-signature-1280.webp 1280w" '
+             'sizes="320px" width="640" height="279" alt="" loading="lazy" />')
 
 # ---------------------------------------------------------------------------
 # Pages: file -> (url path, <title>, meta description, indexable)
 # ---------------------------------------------------------------------------
 PAGES = {
-    "index.html": ("/", "Parseus AI | Beyond AI Headlines: From Innovation to Real-World Impact",
-                   "Parseus AI turns emerging AI and intelligent systems into solutions that work in practice, across enterprise AI, robotics, manufacturing, system architecture and operations.", True),
+    "index.html": ("/", "Parseus AI | Beyond Technology & AI Headlines: From Innovation to Real-World Impact",
+                   "Parseus AI bridges the gap between emerging technology and enterprise operations. We combine strategy, architecture, and practical implementation to help organizations integrate AI, automation, and intelligent systems into how they work, with a focus on reliability, governance, and measurable business value.", True),
     "who-we-are.html": ("/who-we-are.html", "About | Parseus AI",
-                        "Scientist by training, builder by nature. The founder's story behind Parseus AI, and the meaning of its name: the courage of Perseus, the craft of Persia.", True),
-    "expertise.html": ("/expertise.html", "Expertise | Parseus AI",
+                        "About Parseus AI: from scientific curiosity to real-world impact. What Parseus stands for, the founder's story, and the meaning of its name.", True),
+    "expertise.html": ("/expertise.html", "Experience & Capabilities | Parseus AI",
                        "Areas of expertise across enterprise and agentic AI, physical AI and robotics, manufacturing, computer vision, enterprise architecture and implementation.", True),
     "projects/index.html": ("/projects/", "Projects | Parseus AI",
                             "Maestro AI and other Parseus AI projects: what is available today and what is still in development.", True),
     "insights.html": ("/insights.html", "Insights | Parseus AI",
                       "Analysis on enterprise and agentic AI, architecture and governance, physical AI and robotics, industrial AI, and taking research to real-world implementation.", True),
-    "conversations/index.html": ("/conversations/", "Conversations & Events | Parseus AI",
+    "conversations/index.html": ("/conversations/", "Connect & Engage | Parseus AI",
                                  "30-minute advisory and brainstorming conversations, plus monthly 60-minute roundtables on technology and real-world implementation.", True),
-    "conversations/ai-strategy/index.html": ("/conversations/ai-strategy/", "AI Strategy Conversations | Parseus AI",
+    "conversations/ai-strategy/index.html": ("/conversations/ai-strategy/", "Advisory & Brainstorming | Parseus AI",
                                              "Book a 30-minute advisory and brainstorming conversation with Parseus AI about technology, strategy, or implementation.", True),
-    "conversations/roundtables/index.html": ("/conversations/roundtables/", "AI Roundtables | Parseus AI",
+    "conversations/roundtables/index.html": ("/conversations/roundtables/", "Roundtables & Discussions | Parseus AI",
                                              "Monthly 60-minute AI roundtables with Parseus AI. First proposed topic: from AI capabilities to real-world value: what does it take to operationalize AI?", True),
     "contact.html": ("/contact.html", "Contact | Parseus AI",
-                     "Contact Parseus AI, schedule a 30-minute advisory and brainstorming conversation, or explore upcoming roundtables.", True),
+                     "Contact Parseus AI about technology strategy, advisory opportunities, research collaboration and professional discussions.", True),
     "privacy.html": ("/privacy.html", "Privacy | Parseus AI",
                      "How Parseus AI handles the information you share through this website.", True),
+    "daric/index.html": ("/daric/", "Daric | Parseus AI",
+                         "Daric is an all-in-one personal and household financial management platform that turns everyday spending, receipts, and long-term investments into a clear, actionable plan.", True),
+    "daric/billing/index.html": ("/daric/billing/", "Daric Plans and Billing | Parseus AI",
+                                 "Daric plans and prices: Basic (free), Pro, Premium and Ultra for households, with what each includes and how billing works.", True),
+    "daric/privacy/index.html": ("/daric/privacy/", "Daric Privacy Policy | Parseus AI",
+                                 "How Daric collects, uses and deletes your data.", True),
+    "daric/terms/index.html": ("/daric/terms/", "Daric Terms of Service | Parseus AI",
+                               "The terms for using Daric.", True),
+    "daric/support/index.html": ("/daric/support/", "Daric Support | Parseus AI",
+                                 "Get help with Daric: scanning, bills, bank linking, subscriptions and your account.", True),
+    "daric/delete-account/index.html": ("/daric/delete-account/", "Delete your Daric account | Parseus AI",
+                                        "How to delete your Daric account and data.", True),
     "coming-soon.html": ("/coming-soon.html", "Coming soon | Parseus AI",
                          "This Parseus AI page is still being built. Explore our expertise, projects, insights and conversations in the meantime.", False),
     "404.html": ("/404.html", "Page not found | Parseus AI",
@@ -196,7 +218,7 @@ def render_header(file):
         <ul class="navlist">
 {items}
         </ul>
-        <a class="nav-cta" href="{cta_href}">{E(cta_label)} <span aria-hidden="true">&rarr;</span></a>
+        <a class="nav-cta" href="{cta_href}" target="_blank" rel="noopener noreferrer">{E(cta_label)} <span aria-hidden="true">&rarr;</span></a>
       </nav>
       <button type="button" class="nav-scrim" tabindex="-1" aria-hidden="true"></button>
     </header>
